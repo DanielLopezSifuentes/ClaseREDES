@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>SCADA Monitor</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="login">
+    <div class="login-box">
+        <h1>SCADA Monitor</h1>
+        <h3>Inicio de Sesión</h3>
+
+        <input type="text" id="usuario" placeholder="Usuario">
+        <input type="password" id="password" placeholder="Contraseña">
+
+        <button onclick="login()">Ingresar</button>
+
+        <p id="error"></p>
+    </div>
+</div>
+
+<!-- PANEL -->
+<div id="panel">
+
+    <header>
+        <h1>Sistema de Monitoreo Industrial</h1>
+    </header>
+
+    <div class="dashboard">
+
+        <!-- HUMEDAD -->
+        <div class="card">
+            <h2>Humedad</h2>
+
+            <div class="value" id="humedadValor">0</div>
+
+            <div class="bar">
+                <div id="humedadBar"></div>
+            </div>
+
+            <input type="range" id="humedadSlider" min="0" max="100"
+            oninput="actualizarHumedad()">
+
+            <div class="led" id="ledHumedad"></div>
+        </div>
+
+        <!-- TEMPERATURA -->
+        <div class="card">
+            <h2>Temperatura</h2>
+
+            <div class="value" id="tempValor">0</div>
+
+            <div class="bar">
+                <div id="tempBar"></div>
+            </div>
+
+            <input type="range" id="tempSlider" min="0" max="50"
+            oninput="actualizarTemp()">
+        </div>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
